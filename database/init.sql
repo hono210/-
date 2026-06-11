@@ -22,13 +22,12 @@ CREATE TABLE IF NOT EXISTS data_allowances (
 CREATE TABLE IF NOT EXISTS plans (
     plan_id INTEGER PRIMARY KEY,
     carrier_id INTEGER NOT NULL,
-    plan_name VARCHAR(255) NOT NULL,
+    plan_name VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS pricing_plans (
     plan_id INTEGER NOT NULL,
     data_id INTEGER NOT NULL,
     monthly_fee INTEGER NOT NULL,
-    PRIMARY KEY (plan_id, data_id),
-
+    PRIMARY KEY (plan_id, data_id)
 );
