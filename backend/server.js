@@ -29,6 +29,24 @@ app.get('/api/data_allowances', async (req, res) => {
   }
 });
 
+// plans テーブルへ1件追加（plan_idはDBの自動採番に任せる）
+app.post('/api/plans', async (req, res) => {
+  try {
+    // req.body からは carrier_id と plan_name のみを受け取る
+    const { carrier_id, plan_name } = req.body;
+
+    const result = await pool.query(
+      'INSERT INTO plans (carrier_id, plan_name) VALUES ($1, $2) RETURNING *',
+      [carrier_id, plan_name]
+    );
+
+    res.json(result.rows);
+  } catch (error) {
+    console.error(error);
+    res.status(500).json({ error: 'Failed to insert plan' });
+  }
+});
+
 // シンプルなエラーハンドラ
 app.use((err, req, res, next) => {
   console.error('Unhandled error:', err);
